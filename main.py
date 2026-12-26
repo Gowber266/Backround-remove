@@ -64,14 +64,14 @@ def home():
         <button onclick="upload()">Remove Background</button>
         <p id="status"></p>
         <img id="result" style="display:none;" />
-        <br/><a id="download" style="display:none;" download="no-bg.png">Download PNG</a>
+        <br/><a id="download" style="display:none;" download="no-bg-300dpi.png">Download PNG</a>
 
         <script>
             async function upload() {
                 const file = document.getElementById('fileInput').files[0];
                 if (!file) return alert('Oru image select pannunga!');
                 document.getElementById('status').innerText = 'Processing...';
-                
+
                 const formData = new FormData();
                 formData.append('file', file);
 
@@ -121,7 +121,7 @@ async def remove_background(file: UploadFile = File(...)):
         result.putalpha(mask)
 
         buf = io.BytesIO()
-        result.save(buf, format="PNG", optimize=True)
+        result.save(buf, format="PNG", optimize=True, dpi=(300, 300))
         output_bytes = buf.getvalue()
 
         return Response(content=output_bytes, media_type="image/png")
